@@ -2,10 +2,10 @@ import { useState } from "react";
 import "./index.css";
 
 const skills = [
-  "Full Stack Development", "Artificial Intelligence",
-  "Web Application Development", "Backend Development",
-  "Database Design", "API Integration", "Automation",
-  "System Architecture", "UI/UX Development", "Software Testing"
+  "Full Stack Development","Artificial Intelligence",
+  "Web Application Development","Backend Development",
+  "Database Design","API Integration","Automation",
+  "System Architecture","UI/UX Development","Software Testing"
 ];
 
 const projects = [
@@ -24,17 +24,17 @@ const projects = [
 ];
 
 const steps = [
-  "Understand the problem", "Plan the solution", "Design the system",
-  "Build and integrate", "Test and improve", "Deliver a reliable product"
+  "Understand the problem","Plan the solution","Design the system",
+  "Build and integrate","Test and improve","Deliver a reliable product"
 ];
 
 export default function App() {
   const [sent, setSent] = useState(false);
 
-  function submit(e) {
-    e.preventDefault();
+  function submit(event) {
+    event.preventDefault();
     setSent(true);
-    e.currentTarget.reset();
+    event.currentTarget.reset();
   }
 
   return (
@@ -76,24 +76,21 @@ export default function App() {
         <section id="skills" className="section">
           <p className="eyebrow">CAPABILITIES</p>
           <h2>Skills that turn ideas into reliable products.</h2>
-          <div className="grid">
-            {skills.map((skill) => <article className="card" key={skill}>{skill}</article>)}
-          </div>
+          <div className="grid">{skills.map(skill => <article className="card" key={skill}>{skill}</article>)}</div>
         </section>
 
         <section id="projects" className="section">
           <p className="eyebrow">SELECTED WORK</p>
           <h2>Projects designed to solve real problems.</h2>
           <div className="projects">
-            {projects.map((project) => (
+            {projects.map(project => (
               <article className="project" key={project.title}>
                 <img src={project.image} alt={`${project.title} preview`} />
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
-                <small>Technology details coming soon.</small><br />
-                <a className="button dark" href={project.url} target="_blank" rel="noopener noreferrer">
-                  View Live System ↗
-                </a>
+                <small>Technology details coming soon.</small>
+                <br />
+                <a className="button dark" href={project.url} target="_blank" rel="noopener noreferrer">View Live System ↗</a>
               </article>
             ))}
           </div>
@@ -102,7 +99,7 @@ export default function App() {
         <section className="section process">
           <p className="eyebrow">HOW I WORK</p>
           <h2>From problem to dependable product.</h2>
-          {steps.map((step, i) => <p className="step" key={step}><b>0{i + 1}</b>{step}</p>)}
+          {steps.map((step, index) => <p className="step" key={step}><b>0{index + 1}</b>{step}</p>)}
         </section>
 
         <section id="contact" className="section">
