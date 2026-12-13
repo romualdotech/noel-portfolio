@@ -1,7 +1,7 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
 
 :root {
-  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  font-family: Inter, Arial, sans-serif;
   color: #fff;
   background: #090909;
   scroll-behavior: smooth;
@@ -30,14 +30,14 @@ a {
   justify-content: space-between;
   align-items: center;
   padding: 22px 7%;
-  background: rgba(9, 9, 9, 0.86);
+  background: #090909e8;
   backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid #ffffff18;
 }
 
 .brand {
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: .12em;
 }
 
 .brand span {
@@ -48,14 +48,20 @@ a {
   display: flex;
   gap: 24px;
   color: #aaa;
-  font-size: 0.85rem;
+  font-size: .85rem;
 }
 
-.navbar nav a {
-  transition: color 0.3s ease;
+.navbar a,
+.primary-button,
+.secondary-button,
+.project-link,
+.contact-links a,
+.hero-contact a {
+  transition: .3s ease;
 }
 
-.navbar nav a:hover {
+.navbar nav a:hover,
+.hero-contact a:hover {
   color: #fff;
 }
 
@@ -70,44 +76,37 @@ a {
 .hero {
   min-height: 760px;
   display: grid;
-  grid-template-columns: 1fr 0.7fr 0.35fr;
+  grid-template-columns: 1fr .7fr .35fr;
   align-items: center;
   gap: 35px;
 }
 
 .eyebrow {
   color: #999;
-  font-size: 0.7rem;
+  font-size: .7rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: .16em;
 }
 
 .intro-line {
   margin: 35px 0 10px;
-  color: #c7c7c7;
+  color: #ccc;
   font-size: 1.2rem;
 }
 
 .hero-name {
-  position: relative;
-  z-index: 3;
   margin: 0 0 28px;
-  color: #fff;
   font-size: clamp(4rem, 9vw, 9rem);
-  font-weight: 800;
-  line-height: 0.86;
-  letter-spacing: -0.09em;
-  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  line-height: .86;
+  letter-spacing: -.09em;
 }
 
 .hero-name span {
   display: block;
   margin-top: 8px;
   color: #fff;
-  font-size: 0.52em;
-  letter-spacing: -0.05em;
-  -webkit-text-stroke: 0;
-  text-shadow: 0 0 1px #fff, 0 5px 24px rgba(255, 255, 255, 0.18);
+  font-size: .52em;
+  letter-spacing: -.04em;
 }
 
 .hero-description,
@@ -131,7 +130,6 @@ a {
   padding: 13px 20px;
   border: 1px solid #fff;
   border-radius: 999px;
-  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
 }
 
 .primary-button,
@@ -153,11 +151,6 @@ a {
   align-self: end;
   justify-self: center;
   width: min(32vw, 390px);
-  transition: transform 0.6s ease;
-}
-
-.hero-portrait:hover {
-  transform: translateY(-10px);
 }
 
 .hero-portrait img {
@@ -168,8 +161,13 @@ a {
   aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: center top;
-  filter: grayscale(100%);
-  mask-image: linear-gradient(#000 80%, transparent);
+  filter: none;
+  mask-image: linear-gradient(#000 82%, transparent);
+  transition: transform .6s ease;
+}
+
+.hero-portrait img:hover {
+  transform: scale(1.04);
 }
 
 .portrait-glow {
@@ -179,7 +177,7 @@ a {
   width: 90%;
   height: 55%;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
+  background: #fff2;
   filter: blur(55px);
 }
 
@@ -188,21 +186,23 @@ a {
   flex-direction: column;
   gap: 18px;
   color: #aaa;
-  font-size: 0.85rem;
+  font-size: .85rem;
 }
 
-.hero-contact a {
-  transition: color 0.3s ease, transform 0.3s ease;
+.hero-contact span {
+  color: #666;
 }
 
-.hero-contact a:hover {
-  color: #fff;
-  transform: translateX(6px);
+h2 {
+  max-width: 760px;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: .98;
+  letter-spacing: -.06em;
 }
 
 .service-carousel,
 .project-card {
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid #ffffff18;
   border-radius: 28px;
   background: #151515;
 }
@@ -210,7 +210,7 @@ a {
 .service-carousel {
   max-width: 700px;
   padding: 38px;
-  animation: fadeUp 0.6s ease both;
+  animation: fade .5s ease;
 }
 
 .carousel-controls {
@@ -227,13 +227,13 @@ a {
   background: transparent;
   color: #fff;
   cursor: pointer;
-  transition: 0.3s ease;
+  transition: .3s;
 }
 
 .carousel-controls button:hover {
-  transform: scale(1.1);
   background: #fff;
   color: #111;
+  transform: scale(1.1);
 }
 
 .tech-section {
@@ -246,7 +246,7 @@ a {
   display: flex;
   width: max-content;
   gap: 14px;
-  animation: techMove 38s linear infinite;
+  animation: move 38s linear infinite;
 }
 
 .tech-marquee {
@@ -259,17 +259,10 @@ a {
 
 .tech-item {
   padding: 17px 23px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid #ffffff22;
   border-radius: 999px;
   color: #bbb;
   white-space: nowrap;
-  transition: 0.3s ease;
-}
-
-.tech-item:hover {
-  color: #fff;
-  border-color: #fff;
-  transform: translateY(-4px);
 }
 
 .project-grid {
@@ -280,12 +273,12 @@ a {
 
 .project-card {
   overflow: hidden;
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  transition: .4s ease;
 }
 
 .project-card:hover {
   transform: translateY(-9px);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 25px 60px #0008;
 }
 
 .project-card > img {
@@ -302,7 +295,7 @@ a {
 .project-content span {
   display: block;
   color: #777;
-  font-size: 0.85rem;
+  font-size: .85rem;
 }
 
 .contact-links {
@@ -316,7 +309,6 @@ a {
   border: 1px solid #ffffff22;
   border-radius: 999px;
   color: #bbb;
-  transition: 0.3s ease;
 }
 
 .contact-links a:hover {
@@ -335,22 +327,13 @@ footer strong {
   color: #fff;
 }
 
-@keyframes techMove {
-  to {
-    transform: translateX(-50%);
-  }
+@keyframes move {
+  to { transform: translateX(-50%); }
 }
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@keyframes fade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (max-width: 760px) {
@@ -360,7 +343,7 @@ footer strong {
 
   .navbar nav {
     gap: 10px;
-    font-size: 0.68rem;
+    font-size: .68rem;
   }
 
   .hero,
@@ -389,14 +372,5 @@ footer strong {
 
   .project-grid {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
   }
 }
