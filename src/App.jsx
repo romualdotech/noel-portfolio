@@ -10,42 +10,37 @@ const services = [
 ];
 
 const technologies = [
-  "IntelliJ IDEA", "Windows Form", "VB.NET", "Java", "Vercel",
-  "Render", "Hostinger", "MCP", "Playwright", "n8n",
-  "Hugging Face", "Claude Code", "Claude"
+  ["IntelliJ IDEA", "https://cdn.simpleicons.org/intellijidea/fff"],
+  ["Windows Forms", "https://cdn.simpleicons.org/windows/fff"],
+  ["VB.NET", "https://cdn.simpleicons.org/dotnet/fff"],
+  ["Java", "https://cdn.simpleicons.org/openjdk/fff"],
+  ["Vercel", "https://cdn.simpleicons.org/vercel/fff"],
+  ["Render", "https://cdn.simpleicons.org/render/fff"],
+  ["Hostinger", "https://cdn.simpleicons.org/hostinger/fff"],
+  ["Playwright", "https://cdn.simpleicons.org/playwright/fff"],
+  ["n8n", "https://cdn.simpleicons.org/n8n/fff"],
+  ["Hugging Face", "https://cdn.simpleicons.org/huggingface/fff"],
+  ["Claude", "https://cdn.simpleicons.org/claude/fff"]
 ];
 
 const projects = [
-  {
-    title: "Election QR Scanning and Voter Monitoring System",
-    description: "A web-based QR scanning and voter monitoring system designed to support organized election monitoring, record management, and efficient data tracking.",
-    image: "/election-qr-system.png",
-    url: "https://election-qr-system.onrender.com/login"
-  },
-  {
-    title: "RHU Cabangan PhilHealth Client Management System",
-    description: "A client management system designed to organize PhilHealth-related records, improve data management, and support efficient workflows for the Rural Health Unit of Cabangan.",
-    image: "/rhu-philhealth-system.png",
-    url: "https://noelromualdo.pythonanywhere.com/login"
-  }
+  ["Election QR Scanning and Voter Monitoring System", "/election-qr-system.png", "https://election-qr-system.onrender.com/login"],
+  ["RHU Cabangan PhilHealth Client Management System", "/rhu-philhealth-system.png", "https://noelromualdo.pythonanywhere.com/login"]
 ];
 
 export default function App() {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
-    const timer = setInterval(
-      () => setCurrent((value) => (value + 1) % services.length),
-      4500
-    );
+    const timer = setInterval(() => {
+      setCurrent((value) => (value + 1) % services.length);
+    }, 4500);
     return () => clearInterval(timer);
   }, []);
 
-  const previous = () =>
-    setCurrent((value) => (value - 1 + services.length) % services.length);
-
-  const next = () =>
-    setCurrent((value) => (value + 1) % services.length);
+  const move = (amount) => {
+    setCurrent((value) => (value + amount + services.length) % services.length);
+  };
 
   return (
     <>
@@ -69,10 +64,8 @@ export default function App() {
               I design and build intelligent, scalable, and user-focused
               software systems that solve real-world problems.
             </p>
-            <div className="hero-actions">
-              <a className="primary-button" href="#contact">Send Inquiry</a>
-              <a className="secondary-button" href="#projects">View Works</a>
-            </div>
+            <a className="primary-button" href="#contact">Send Inquiry</a>
+            <a className="secondary-button" href="#projects">View Works</a>
           </div>
 
           <div className="hero-portrait">
@@ -88,7 +81,7 @@ export default function App() {
           </aside>
         </section>
 
-        <section id="services" className="section">
+        <section className="section">
           <p className="eyebrow">WHAT I DO</p>
           <h2>Digital solutions made for real needs.</h2>
           <div className="service-carousel" key={current}>
@@ -96,8 +89,8 @@ export default function App() {
             <h3>{services[current][0]}</h3>
             <p>{services[current][1]}</p>
             <div className="carousel-controls">
-              <button type="button" onClick={previous}>←</button>
-              <button type="button" onClick={next}>→</button>
+              <button onClick={() => move(-1)} aria-label="Previous">←</button>
+              <button onClick={() => move(1)} aria-label="Next">→</button>
             </div>
           </div>
         </section>
@@ -107,8 +100,11 @@ export default function App() {
           <h2>Tools for building modern digital products.</h2>
           <div className="tech-marquee">
             <div className="tech-track">
-              {[...technologies, ...technologies].map((tech, index) => (
-                <div className="tech-item" key={`${tech}-${index}`}>✦ {tech}</div>
+              {[...technologies, ...technologies].map(([name, icon], index) => (
+                <div className="tech-item" key={`${name}-${index}`}>
+                  <img src={icon} alt="" />
+                  <span>{name}</span>
+                </div>
               ))}
             </div>
           </div>
@@ -118,17 +114,14 @@ export default function App() {
           <p className="eyebrow">SELECTED WORK</p>
           <h2>Systems built to solve real problems.</h2>
           <div className="project-grid">
-            {projects.map((project) => (
-              <article className="project-card" key={project.title}>
-                <img src={project.image} alt={`${project.title} preview`} />
+            {projects.map(([title, image, url]) => (
+              <article className="project-card" key={title}>
+                <img src={image} alt={`${title} preview`} />
                 <div className="project-content">
                   <small>LIVE SYSTEM</small>
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                  <span>Technology details coming soon.</span>
-                  <a className="project-link" href={project.url} target="_blank" rel="noopener noreferrer">
-                    View Live System ↗
-                  </a>
+                  <h3>{title}</h3>
+                  <p>Professional system designed for organized records and efficient workflows.</p>
+                  <a className="project-link" href={url} target="_blank" rel="noopener noreferrer">View Live System ↗</a>
                 </div>
               </article>
             ))}
