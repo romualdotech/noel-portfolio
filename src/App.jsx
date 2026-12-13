@@ -1,124 +1,149 @@
 import { useState } from "react";
 import "./index.css";
 
-const skills = [
-  "Full Stack Development","Artificial Intelligence",
-  "Web Application Development","Backend Development",
-  "Database Design","API Integration","Automation",
-  "System Architecture","UI/UX Development","Software Testing"
+const services = [
+  ["Web Development", "Responsive and user-friendly websites for businesses and individuals."],
+  ["Mobile Applications", "Custom mobile solutions for Android and iOS platforms."],
+  ["Game Development", "Interactive and engaging games tailored to project goals."],
+  ["Custom Systems", "Software systems designed around specific business workflows."],
+  ["AI Integration", "Automation and artificial intelligence solutions for modern products."]
 ];
 
-const projects = [
-  {
-    title: "Election QR Scanning and Voter Monitoring System",
-    description: "A web-based QR scanning and voter monitoring system designed to support organized election monitoring, record management, and efficient data tracking.",
-    image: "/election-qr-system.png",
-    url: "https://election-qr-system.onrender.com/login"
-  },
-  {
-    title: "RHU Cabangan PhilHealth Client Management System",
-    description: "A client management system designed to organize PhilHealth-related records, improve data management, and support efficient workflows for the Rural Health Unit of Cabangan.",
-    image: "/rhu-philhealth-system.png",
-    url: "https://noelromualdo.pythonanywhere.com/login"
-  }
-];
-
-const steps = [
-  "Understand the problem","Plan the solution","Design the system",
-  "Build and integrate","Test and improve","Deliver a reliable product"
+const techStack = [
+  "Frontend Development",
+  "Backend Development",
+  "Mobile App Development",
+  "Game Development",
+  "Database Systems",
+  "Artificial Intelligence",
+  "Custom Software",
+  "API Integration"
 ];
 
 export default function App() {
-  const [sent, setSent] = useState(false);
+  const [current, setCurrent] = useState(0);
 
-  function submit(event) {
-    event.preventDefault();
-    setSent(true);
-    event.currentTarget.reset();
-  }
+  const previous = () =>
+    setCurrent((current - 1 + services.length) % services.length);
+
+  const next = () =>
+    setCurrent((current + 1) % services.length);
 
   return (
     <>
-      <header className="nav">
-        <a className="logo" href="#home">NOEL<span>.</span></a>
+      <header className="navbar">
+        <a className="brand" href="#home">
+          NOEL<span>DEV</span>
+        </a>
+
         <nav aria-label="Main navigation">
+          <a href="#services">Services</a>
+          <a href="#stack">Tech Stack</a>
           <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#projects">Projects</a>
           <a href="#contact">Contact</a>
         </nav>
       </header>
 
       <main>
         <section id="home" className="hero">
-          <div>
-            <p className="eyebrow">FULL STACK AI SOFTWARE ENGINEER</p>
-            <h1>Noel Echon<br /><i>Romualdo.</i></h1>
-            <p className="lead">I design and build intelligent, scalable, and user-focused software systems that solve real-world problems.</p>
-            <a className="button" href="#projects">Explore My Work</a>
-            <a className="button dark" href="#contact">Contact Me</a>
+          <div className="hero-content">
+            <p className="eyebrow">DIGITAL PRODUCTS · CUSTOM SOFTWARE · AI</p>
+            <h1>Technology built around your vision.</h1>
+            <p className="hero-text">
+              NoelDev creates websites, mobile applications, games, custom
+              systems, and AI-powered digital solutions for businesses and
+              individuals.
+            </p>
+
+            <a className="primary-button" href="#contact">
+              Start a Project
+            </a>
+            <a className="secondary-button" href="#services">
+              Explore Services
+            </a>
           </div>
-          <div className="visual">
-            <div className="orb" />
-            <img src="/profile-cafe.jpg" alt="Noel Echon Romualdo" />
+
+          <div className="hero-card">
+            <span>NOEL</span>
+            <strong>DEV</strong>
+            <p>Software development for useful digital experiences.</p>
           </div>
         </section>
 
-        <section id="about" className="section about">
-          <div>
-            <p className="eyebrow">ABOUT</p>
-            <h2>Building useful technology with clarity and purpose.</h2>
-            <p>Noel Echon Romualdo is a Full Stack AI Software Engineer who builds modern web applications, intelligent systems, automation tools, backend services, and data-driven software solutions.</p>
+        <section id="services" className="section">
+          <p className="eyebrow">WHAT I DO</p>
+          <h2>Digital solutions made for real needs.</h2>
+
+          <div className="service-carousel">
+            <div className="service-number">
+              {String(current + 1).padStart(2, "0")} /{" "}
+              {String(services.length).padStart(2, "0")}
+            </div>
+
+            <h3>{services[current][0]}</h3>
+            <p>{services[current][1]}</p>
+
+            <div className="carousel-controls">
+              <button type="button" onClick={previous} aria-label="Previous service">
+                ←
+              </button>
+              <button type="button" onClick={next} aria-label="Next service">
+                →
+              </button>
+            </div>
           </div>
-          <img src="/profile-mirror.jpg" alt="Noel Echon Romualdo" />
         </section>
 
-        <section id="skills" className="section">
+        <section id="stack" className="section stack-section">
           <p className="eyebrow">CAPABILITIES</p>
-          <h2>Skills that turn ideas into reliable products.</h2>
-          <div className="grid">{skills.map(skill => <article className="card" key={skill}>{skill}</article>)}</div>
-        </section>
+          <h2>Flexible expertise for modern projects.</h2>
 
-        <section id="projects" className="section">
-          <p className="eyebrow">SELECTED WORK</p>
-          <h2>Projects designed to solve real problems.</h2>
-          <div className="projects">
-            {projects.map(project => (
-              <article className="project" key={project.title}>
-                <img src={project.image} alt={`${project.title} preview`} />
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <small>Technology details coming soon.</small>
-                <br />
-                <a className="button dark" href={project.url} target="_blank" rel="noopener noreferrer">View Live System ↗</a>
-              </article>
+          <div className="stack-track">
+            {techStack.map((item) => (
+              <div className="stack-item" key={item}>
+                <span>✦</span>
+                {item}
+              </div>
             ))}
           </div>
         </section>
 
-        <section className="section process">
-          <p className="eyebrow">HOW I WORK</p>
-          <h2>From problem to dependable product.</h2>
-          {steps.map((step, index) => <p className="step" key={step}><b>0{index + 1}</b>{step}</p>)}
+        <section id="about" className="section about">
+          <p className="eyebrow">ABOUT NOELDEV</p>
+          <h2>Reliable digital services from Cabangan, Zambales.</h2>
+          <p>
+            NoelDev develops websites, mobile applications, games, custom
+            systems, and artificial intelligence solutions tailored to the
+            needs of businesses and individuals.
+          </p>
         </section>
 
-        <section id="contact" className="section">
+        <section id="contact" className="section contact">
           <p className="eyebrow">CONTACT</p>
-          <h2>Let’s build something useful.</h2>
-          <form onSubmit={submit}>
-            <input name="name" placeholder="Name" required />
-            <input name="email" type="email" placeholder="Email" required />
-            <textarea name="message" rows="6" placeholder="Message" required />
-            <button className="button dark" type="submit">Send Message</button>
-          </form>
-          {sent && <p className="notice">Thank you. Your message is ready to be connected to an email service.</p>}
+          <h2>Let’s build your next digital solution.</h2>
+
+          <div className="contact-links">
+            <a href="mailto:noelechonromualdo@gmail.com">
+              Email NoelDev
+            </a>
+            <a href="tel:+639482648912">
+              +63 948 264 8912
+            </a>
+            <a
+              href="https://www.facebook.com/noelechonromualdo/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Facebook
+            </a>
+          </div>
         </section>
       </main>
 
       <footer>
-        <strong>Noel Echon Romualdo</strong>
-        <p>Full Stack AI Software Engineer</p>
-        <span>GitHub · LinkedIn · Email</span>
+        <strong>NoelDev</strong>
+        <p>Websites · Mobile Apps · Games · Custom Systems · AI</p>
+        <small>Cabangan, Zambales, Philippines</small>
       </footer>
     </>
   );
