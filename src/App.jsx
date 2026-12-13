@@ -34,26 +34,23 @@ export default function App() {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrent((value) => (value + 1) % services.length);
-    }, 4500);
-
+    const timer = setInterval(
+      () => setCurrent((value) => (value + 1) % services.length),
+      4500
+    );
     return () => clearInterval(timer);
   }, []);
 
-  const previous = () => {
+  const previous = () =>
     setCurrent((value) => (value - 1 + services.length) % services.length);
-  };
 
-  const next = () => {
+  const next = () =>
     setCurrent((value) => (value + 1) % services.length);
-  };
 
   return (
     <>
       <header className="navbar">
         <a className="brand" href="#home">NOEL<span>DEV</span></a>
-
         <nav aria-label="Main navigation">
           <a href="#home">Home</a>
           <a href="#projects">Projects</a>
@@ -64,19 +61,23 @@ export default function App() {
 
       <main>
         <section id="home" className="hero">
-          <div className="hero-content">
+          <div className="hero-copy">
             <p className="eyebrow">FULL STACK AI SOFTWARE ENGINEER</p>
-            <h1>NOEL<br /><span>ECHON ROMUALDO</span></h1>
-            <p className="hero-text">
-              Got a business problem? Let’s build the solution.
+            <p className="intro-line">Hi, I’m</p>
+            <h1 className="hero-name">NOEL<span>ROMUALDO</span></h1>
+            <p className="hero-description">
+              I design and build intelligent, scalable, and user-focused
+              software systems that solve real-world problems.
             </p>
-            <a className="primary-button" href="#contact">Send Inquiry</a>
-            <a className="secondary-button" href="#projects">View Works</a>
+            <div className="hero-actions">
+              <a className="primary-button" href="#contact">Send Inquiry</a>
+              <a className="secondary-button" href="#projects">View Works</a>
+            </div>
           </div>
 
-          <div className="hero-card">
+          <div className="hero-portrait">
+            <div className="portrait-glow" />
             <img src="/profile.jpg" alt="Noel Echon Romualdo" />
-            <p>Full Stack AI Software Engineer</p>
           </div>
 
           <aside className="hero-contact">
@@ -90,7 +91,6 @@ export default function App() {
         <section id="services" className="section">
           <p className="eyebrow">WHAT I DO</p>
           <h2>Digital solutions made for real needs.</h2>
-
           <div className="service-carousel" key={current}>
             <small>0{current + 1} / 0{services.length}</small>
             <h3>{services[current][0]}</h3>
@@ -117,7 +117,6 @@ export default function App() {
         <section id="projects" className="projects-section">
           <p className="eyebrow">SELECTED WORK</p>
           <h2>Systems built to solve real problems.</h2>
-
           <div className="project-grid">
             {projects.map((project) => (
               <article className="project-card" key={project.title}>
