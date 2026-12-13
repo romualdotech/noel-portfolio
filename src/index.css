@@ -7,7 +7,9 @@
   scroll-behavior: smooth;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -15,7 +17,10 @@ body {
   color: #fff;
 }
 
-a { color: inherit; text-decoration: none; }
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
 .navbar {
   position: sticky;
@@ -23,9 +28,8 @@ a { color: inherit; text-decoration: none; }
   z-index: 10;
   display: flex;
   justify-content: space-between;
-  align-items: center;
   padding: 22px 7%;
-  background: #090909dd;
+  background: #090909e8;
   backdrop-filter: blur(18px);
   border-bottom: 1px solid #ffffff14;
 }
@@ -35,7 +39,9 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: .12em;
 }
 
-.brand span { color: #777; }
+.brand span {
+  color: #777;
+}
 
 .navbar nav {
   display: flex;
@@ -45,7 +51,9 @@ a { color: inherit; text-decoration: none; }
 }
 
 .navbar nav a:hover,
-.hero-contact a:hover { color: #fff; }
+.hero-contact a:hover {
+  color: #fff;
+}
 
 .hero,
 .section,
@@ -70,34 +78,44 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: .16em;
 }
 
-h1 {
-  margin: 20px 0;
-  font-size: clamp(3.5rem, 8vw, 8rem);
-  line-height: .88;
-  letter-spacing: -.08em;
+.intro-line {
+  margin: 35px 0 8px;
+  color: #aaa;
+  font-size: 1.2rem;
 }
 
-h1 span { color: #777; }
-
-h2 {
-  max-width: 760px;
-  font-size: clamp(2.5rem, 5vw, 5rem);
-  line-height: .98;
-  letter-spacing: -.06em;
+.hero-name {
+  margin: 0 0 25px;
+  font-size: clamp(4rem, 9vw, 9rem);
+  line-height: .82;
+  letter-spacing: -.1em;
 }
 
-.hero-text,
+.hero-name span {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1px #fff;
+  font-size: .52em;
+}
+
+.hero-description,
 .service-carousel p,
 .project-content p {
   color: #aaa;
   line-height: 1.7;
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .primary-button,
 .secondary-button,
 .project-link {
   display: inline-block;
-  margin: 22px 8px 0 0;
+  margin-top: 22px;
   padding: 13px 20px;
   border: 1px solid #fff;
   border-radius: 999px;
@@ -118,25 +136,35 @@ h2 {
   border-color: #aaa;
 }
 
-.hero-card {
-  min-height: 450px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 25px;
-  border-radius: 28px;
-  background: #1b1b1b;
+.hero-portrait {
+  position: relative;
+  align-self: end;
+  justify-self: center;
+  width: min(32vw, 390px);
 }
 
-.hero-card img {
+.hero-portrait img {
+  position: relative;
+  z-index: 1;
+  display: block;
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
-  border-radius: 50%;
-  margin-bottom: auto;
+  object-position: center top;
+  filter: grayscale(100%);
+  mask-image: linear-gradient(#000 78%, transparent);
 }
 
-.hero-card p { color: #aaa; }
+.portrait-glow {
+  position: absolute;
+  right: 5%;
+  bottom: 12%;
+  width: 90%;
+  height: 55%;
+  border-radius: 50%;
+  background: #fff2;
+  filter: blur(55px);
+}
 
 .hero-contact {
   display: flex;
@@ -146,7 +174,16 @@ h2 {
   font-size: .85rem;
 }
 
-.hero-contact span { color: #666; }
+.hero-contact span {
+  color: #666;
+}
+
+h2 {
+  max-width: 760px;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: .98;
+  letter-spacing: -.06em;
+}
 
 .service-carousel,
 .project-card {
@@ -167,7 +204,11 @@ h2 {
   letter-spacing: .12em;
 }
 
-.carousel-controls { display: flex; gap: 10px; margin-top: 28px; }
+.carousel-controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+}
 
 .carousel-controls button {
   width: 46px;
@@ -179,7 +220,10 @@ h2 {
   cursor: pointer;
 }
 
-.carousel-controls button:hover { background: #fff; color: #111; }
+.carousel-controls button:hover {
+  background: #fff;
+  color: #111;
+}
 
 .tech-section {
   padding: 110px 7%;
@@ -187,7 +231,9 @@ h2 {
   background: #151515;
 }
 
-.tech-marquee { overflow: hidden; }
+.tech-marquee {
+  overflow: hidden;
+}
 
 .tech-track {
   display: flex;
@@ -204,7 +250,9 @@ h2 {
   white-space: nowrap;
 }
 
-.tech-marquee:hover .tech-track { animation-play-state: paused; }
+.tech-marquee:hover .tech-track {
+  animation-play-state: paused;
+}
 
 .project-grid {
   display: grid;
@@ -212,7 +260,9 @@ h2 {
   gap: 24px;
 }
 
-.project-card { overflow: hidden; }
+.project-card {
+  overflow: hidden;
+}
 
 .project-card > img {
   width: 100%;
@@ -221,9 +271,9 @@ h2 {
   background: #222;
 }
 
-.project-content { padding: 25px; }
-
-.project-content h3 { line-height: 1.25; }
+.project-content {
+  padding: 25px;
+}
 
 .project-content span {
   display: block;
@@ -244,7 +294,10 @@ h2 {
   color: #bbb;
 }
 
-.contact-links a:hover { background: #fff; color: #111; }
+.contact-links a:hover {
+  background: #fff;
+  color: #111;
+}
 
 footer {
   padding: 50px 7%;
@@ -252,7 +305,9 @@ footer {
   color: #777;
 }
 
-footer strong { color: #fff; }
+footer strong {
+  color: #fff;
+}
 
 @keyframes move {
   to { transform: translateX(-50%); }
@@ -264,15 +319,36 @@ footer strong { color: #fff; }
 }
 
 @media (max-width: 760px) {
-  .navbar { padding: 17px 5%; }
-  .navbar nav { gap: 10px; font-size: .68rem; }
-  .hero, .section, .projects-section {
+  .navbar {
+    padding: 17px 5%;
+  }
+
+  .navbar nav {
+    gap: 10px;
+    font-size: .68rem;
+  }
+
+  .hero,
+  .section,
+  .projects-section {
     display: block;
     padding: 75px 5%;
   }
-  .hero-card { margin-top: 40px; }
-  .hero-contact { margin-top: 35px; }
-  .project-grid { grid-template-columns: 1fr; }
-  .tech-section { padding: 75px 5%; }
-  h1 { font-size: clamp(3rem, 15vw, 5rem); }
+
+  .hero-portrait {
+    width: min(78vw, 360px);
+    margin: 45px auto 0;
+  }
+
+  .hero-contact {
+    margin-top: 35px;
+  }
+
+  .tech-section {
+    padding: 75px 5%;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
 }
