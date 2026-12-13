@@ -7,9 +7,7 @@
   scroll-behavior: smooth;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -17,10 +15,7 @@ body {
   color: #fff;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+a { color: inherit; text-decoration: none; }
 
 .navbar {
   position: sticky;
@@ -35,14 +30,8 @@ a {
   border-bottom: 1px solid #ffffff18;
 }
 
-.brand {
-  font-weight: 800;
-  letter-spacing: .12em;
-}
-
-.brand span {
-  color: #999;
-}
+.brand { font-weight: 800; letter-spacing: .12em; }
+.brand span { color: #999; }
 
 .navbar nav {
   display: flex;
@@ -51,19 +40,7 @@ a {
   font-size: .85rem;
 }
 
-.navbar a,
-.primary-button,
-.secondary-button,
-.project-link,
-.contact-links a,
-.hero-contact a {
-  transition: .3s ease;
-}
-
-.navbar nav a:hover,
-.hero-contact a:hover {
-  color: #fff;
-}
+.navbar nav a:hover { color: #fff; }
 
 .hero,
 .section,
@@ -103,7 +80,6 @@ a {
 
 .hero-name span {
   display: block;
-  margin-top: 8px;
   color: #fff;
   font-size: .52em;
   letter-spacing: -.04em;
@@ -116,20 +92,15 @@ a {
   line-height: 1.75;
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
 .primary-button,
 .secondary-button,
 .project-link {
   display: inline-block;
-  margin-top: 22px;
+  margin: 22px 8px 0 0;
   padding: 13px 20px;
   border: 1px solid #fff;
   border-radius: 999px;
+  transition: .3s ease;
 }
 
 .primary-button,
@@ -162,13 +133,12 @@ a {
   object-fit: cover;
   object-position: center top;
   filter: none;
+  border-radius: 45% 45% 0 0;
   mask-image: linear-gradient(#000 82%, transparent);
   transition: transform .6s ease;
 }
 
-.hero-portrait img:hover {
-  transform: scale(1.04);
-}
+.hero-portrait img:hover { transform: scale(1.04); }
 
 .portrait-glow {
   position: absolute;
@@ -189,9 +159,9 @@ a {
   font-size: .85rem;
 }
 
-.hero-contact span {
-  color: #666;
-}
+.hero-contact a:hover { color: #fff; }
+
+.hero-contact span { color: #666; }
 
 h2 {
   max-width: 760px;
@@ -242,6 +212,8 @@ h2 {
   background: #151515;
 }
 
+.tech-marquee { overflow: hidden; }
+
 .tech-track {
   display: flex;
   width: max-content;
@@ -249,20 +221,24 @@ h2 {
   animation: move 38s linear infinite;
 }
 
-.tech-marquee {
-  overflow: hidden;
-}
-
-.tech-marquee:hover .tech-track {
-  animation-play-state: paused;
-}
+.tech-marquee:hover .tech-track { animation-play-state: paused; }
 
 .tech-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 190px;
   padding: 17px 23px;
   border: 1px solid #ffffff22;
   border-radius: 999px;
   color: #bbb;
   white-space: nowrap;
+}
+
+.tech-item img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
 }
 
 .project-grid {
@@ -288,15 +264,14 @@ h2 {
   background: #222;
 }
 
-.project-content {
-  padding: 25px;
+.project-content { padding: 25px; }
+
+.project-content small,
+.project-content span {
+  color: #777;
 }
 
-.project-content span {
-  display: block;
-  color: #777;
-  font-size: .85rem;
-}
+.project-content span { display: block; }
 
 .contact-links {
   display: flex;
@@ -314,7 +289,6 @@ h2 {
 .contact-links a:hover {
   background: #fff;
   color: #111;
-  transform: translateY(-4px);
 }
 
 footer {
@@ -323,9 +297,7 @@ footer {
   color: #777;
 }
 
-footer strong {
-  color: #fff;
-}
+footer strong { color: #fff; }
 
 @keyframes move {
   to { transform: translateX(-50%); }
@@ -337,9 +309,7 @@ footer strong {
 }
 
 @media (max-width: 760px) {
-  .navbar {
-    padding: 17px 5%;
-  }
+  .navbar { padding: 17px 5%; }
 
   .navbar nav {
     gap: 10px;
@@ -353,24 +323,23 @@ footer strong {
     padding: 75px 5%;
   }
 
-  .hero-name {
-    font-size: clamp(3.8rem, 17vw, 6rem);
-  }
+  .hero-name { font-size: clamp(3.8rem, 17vw, 6rem); }
 
   .hero-portrait {
     width: min(78vw, 360px);
     margin: 45px auto 0;
   }
 
-  .hero-contact {
-    margin-top: 35px;
-  }
+  .hero-contact { margin-top: 35px; }
 
-  .tech-section {
-    padding: 75px 5%;
-  }
+  .tech-section { padding: 75px 5%; }
 
-  .project-grid {
-    grid-template-columns: 1fr;
+  .project-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
   }
 }
